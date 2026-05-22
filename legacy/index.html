@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Todo App</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/todos.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <section id="auth-view" class="auth-view" aria-label="Authentication">
+            <header>
+                <div class="app-top-actions">
+                    <button type="button" class="open-settings-btn settings-link-btn" data-from="auth">Settings</button>
+                </div>
+                <h1>My Tasks</h1>
+                <p class="subtitle">Sign in to manage your todos</p>
+            </header>
+            <div class="auth-tabs" role="tablist">
+                <button type="button" class="auth-tab active" data-tab="login" role="tab">Login</button>
+                <button type="button" class="auth-tab" data-tab="signup" role="tab">Sign up</button>
+            </div>
+            <form id="login-form" class="auth-panel active" aria-label="Login">
+                <input type="text" id="login-username" placeholder="Username" autocomplete="username" required>
+                <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" required>
+                <p id="login-error" class="auth-error" hidden></p>
+                                <label class="remember-me">
+                    <input type="checkbox" id="remember-me" name="remember-me">
+                    Remember me
+                </label>
+                <button type="submit">Log in</button>
+            </form>
+            <form id="signup-form" class="auth-panel" aria-label="Sign up">
+                <input type="text" id="signup-username" placeholder="Username" autocomplete="username" required>
+                <input type="password" id="signup-password" placeholder="Password" autocomplete="new-password" required>
+                <input type="password" id="signup-password-confirm" placeholder="Confirm password" autocomplete="new-password" required>
+                <p id="signup-error" class="auth-error" hidden></p>
+                <button type="submit">Create account</button>
+            </form>
+        </section>
+
+
+        <section id="settings-view" class="settings-view" hidden aria-label="Settings">
+            <header>
+                <h1>Settings</h1>
+                <p class="subtitle">Appearance and preferences</p>
+            </header>
+            <div class="settings-panel">
+                <div class="settings-row">
+                    <label for="theme-select">Theme</label>
+                    <select id="theme-select" aria-label="Color theme">
+                        <option value="dark">Dark</option>
+                        <option value="light">Light</option>
+                    </select>
+                </div>
+                <p class="subtitle">Theme is saved in this browser.</p>
+                <div class="settings-actions">
+                    <button type="button" id="settings-back-btn" class="back-btn">Back</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="todo-view" class="todo-view" hidden aria-label="Todo list">
+            <header class="todo-header">
+                <div>
+                    <h1>My Tasks</h1>
+                    <p class="subtitle">Stay organized and productive</p>
+                </div>
+                <button type="button" class="open-settings-btn settings-link-btn" data-from="todo">Settings</button>
+                <div class="user-bar">
+                    <span id="current-user" class="current-user"></span>
+                    <button type="button" id="logout-button" class="logout-button">Logout</button>
+                </div>
+            </header>
+            <main>
+                <div class="todo-input-container">
+                    <input type="text" id="todoInput" placeholder="Add a new task..." autofocus>
+                    <button type="button" id="addTodoBtn">Add Task</button>
+                </div>
+                <div class="filters">
+                    <button type="button" class="filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="filter-btn" data-filter="active">Active</button>
+                    <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+                    <button type="button" id="clearCompletedBtn" class="clear-completed-btn">Clear completed</button>
+                </div>
+                <ul id="todoList" class="todo-list"></ul>
+                <p id="todo-count" class="todo-count"></p>
+            </main>
+        </section>
+    </div>
+        <script src="js/config/constants.js" defer></script>
+    <script src="js/auth/user-repository.js" defer></script>
+    <script src="js/auth/session.js" defer></script>
+    <script src="js/auth/auth-ui.js" defer></script>
+    <script src="js/todos/todo-repository.js" defer></script>
+    <script src="js/settings/settings.js" defer></script>
+    <script src="js/todos/todo-controller.js" defer></script>
+    <script src="js/main.js" defer></script>
+</body>
+</html>
